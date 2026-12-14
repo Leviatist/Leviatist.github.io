@@ -1,0 +1,115 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    /* 居中控制及横向排列 */
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid rgb(232, 215, 155);
+    min-height: 10vh;
+}
+
+.sidebar {
+    /* 固定位置的侧边栏 */
+    position: fixed;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    border-right: 2px solid rgb(232, 215, 155);
+    box-sizing: border-box; /* 计算 boder 时向内计算*/
+    border-radius: 0px 10px; /* 圆角，左上、右上、右下、左下 */
+    background-color: rgb(65, 85, 135);
+    display: flex;
+    flex-direction: column;
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+}
+
+.sidebar.is-open {
+    left: 0px;
+}
+
+.menu-button {
+    /* 以下三项是为了实现汉堡菜单的居中*/
+    display: flex;   
+    justify-content: center;  /* 水平居中 */
+    align-items: center;      /* 垂直居中 */
+    /* 边框及其圆角样式 */
+    border: 2px solid rgb(232, 215, 155);
+    border-radius: 10px; /* 圆角，左上、右上、右下、左下 */
+    /* 与边缘的距离 */
+    margin-left: 10px;
+    margin-top: 15px;
+    width: 30px;
+    height: 30px;
+    background-color: rgb(65, 85, 135);
+}
+
+/* 设计成块级元素结局了图标上漂的问题，why? */
+.menu-button svg {
+  display: block;
+}
+
+.title {
+    margin-left: 10px;
+    font-size: 20px;
+    color: rgb(232, 215, 155);
+    margin-top: 15px;
+}
+
+.rlink {
+    box-sizing: border-box; /* 计算 boder 时向内计算*/
+    height: 30px;
+    color: rgb(232, 215, 155);
+    margin-left: 10px;
+    margin-right: 10px;
+    text-decoration: none;            /* 去掉下划线 */
+    padding-left: 1em;                /* 首行缩进2个字符宽度 */ 
+    /* 用于让字体居中 */
+    display: inline-flex;           /* 改为 inline-flex */
+    align-items: center;            /* 垂直居中 */
+}
+
+.rlink:hover {
+    color: rgb(232, 215, 155);
+    /* 边框及其圆角样式 */
+    border: 2px solid rgb(232, 215, 155);
+    border-radius: 10px; /* 圆角，左上、右上、右下、左下 */
+}
+
+.rlink.active {
+    background-color: rgb(25, 40, 80);
+    font-weight: bold;
+    /* 边框及其圆角样式 */
+    border: 2px solid rgb(232, 215, 155);
+    border-radius: 10px; /* 圆角，左上、右上、右下、左下 */
+}
+
+.rlink.active::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  width: 4px;
+  height: 26px;
+  background-color: #8ecbff;
+}
+
+/* 毛玻璃遮罩层 */
+.glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 998; /* 在 sidebar 下面，在其他内容上面 */
+    /* 毛玻璃效果 */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    /* 过渡动画 */
+    animation: fadeIn 0.3s ease;
+    cursor: pointer;
+}

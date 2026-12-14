@@ -1,0 +1,10 @@
+html, body {
+    margin: 0;          /* 消去距离浏览器边缘的 8px 白边 */
+    padding: 0;         /* 让子容器可以占满自身 */
+    height: 100%;       /* 占据整个浏览器视窗 */
+}
+
+#root {
+    min-height: 100vh;  /* 占据父容器的所有高度 */
+    background-color : rgb(65, 85, 135);  /* lighter navy blue */
+}
