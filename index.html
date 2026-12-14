@@ -1,77 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content="Astro v6.2.1" />
-    <title>LEV'S SITE</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Lev's Site</title>
   </head>
   <body>
-    <div class="main-container">
-      <div class="search-container">
-        <div class="search-box">
-          <div class="engine-switcher" id="engineSwitcher">
-            <div class="engine-dots">
-              <span class="engine-dot active" data-engine="bing"></span>
-              <span class="engine-dot" data-engine="google"></span>
-            </div>
-            <div class="engine-label" id="engineLabel">Bing</div>
-          </div>
-          <input type="text" id="searchInput" placeholder="请输入搜索内容..." />
-          <button id="searchBtn">搜索</button>
-        </div>
-      </div>
-      <div class="card-container">
-        <div class="card">
-          <h3 class="card-title">教程汇总</h3>
-          <div class="link-list">
-            <a href="https://developer.mozilla.org/zh-CN/" class="custom-link">MDN Web Docs</a>
-            <a href="https://docs.astro.build/zh-cn/getting-started/" class="custom-link">Astro Docs</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">LLM 汇总</h3>
-          <div class="link-list">
-            <a href="https://chat.qwen.ai/" class="custom-link">Qwen</a>
-            <a href="https://chatgpt.com/" class="custom-link">ChatGPT</a>
-            <a href="https://gemini.google.com/app" class="custom-link">Gemini</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">资源网站</h3>
-          <div class="link-list">
-            <a href="https://z-library.bz/" class="custom-link">Zlibrary</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">CODING</h3>
-          <div class="link-list">
-            <a href="https://github.com/" class="custom-link">GitHub</a>
-            <a href="https://leetcode.cn/" class="custom-link">LeetCode</a>
-            <a href="https://www.kaggle.com/" class="custom-link">Kaggle</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">TOOL</h3>
-          <div class="link-list">
-            <a href="https://translate.google.me/" class="custom-link">Google 翻译</a>
-            <a href="stopwatch.html" class="custom-link">正计时</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">ENTERTAIN</h3>
-          <div class="link-list">
-            <a href="https://www.zhihu.com/" class="custom-link">知乎</a>
-            <a href="https://www.bilibili.com/" class="custom-link">BiliBili</a>
-            <a href="https://prts.wiki/w/%E9%A6%96%E9%A1%B5" class="custom-link">PRTS</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="progress-bar"></div>
-    <script src="script.js" type="module"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
